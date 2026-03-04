@@ -6,7 +6,7 @@ import express from "express";
 import mongoose from "mongoose";
 import path from "path";
 import { fileURLToPath } from "url";
-import methodOverride from "method-Override";
+import methodOverride from "method-override";
 import ejsMate from "ejs-mate";
 import ExpressError  from "./utils/ExpressError.js";
 
