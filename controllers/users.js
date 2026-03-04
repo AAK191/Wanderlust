@@ -1,0 +1,47 @@
+import User from "../models/user.js";
+
+import LocalStratergy from "passport-local";
+
+
+export const renderSignupForm = (req,res) => {
+    res.render("users/signup.ejs");
+}
+
+export const signup=async(req,res) =>{
+    try{
+    let { username,email,password } = req.body;
+    const newUser = new User({email,username});
+    let registeredUser = await User.register(newUser,password);
+    console.log(registeredUser);
+    req.login(registeredUser,(err) => {
+        if(err){
+            return next(err);
+        }
+        req.flash('success',"Successfully Signed Up!");
+        res.redirect("/listings");
+    });
+    }catch(e){
+        req.flash("error",e.message);
+        res.redirect("/signup");
+    }
+}
+
+export const renderLoginForm = (req,res) => {
+    res.render("users/login.ejs");
+}
+
+export const login = async(req,res) =>  {
+        req.flash("success",`Welcome to Wanderlust ${req.user.username}! You are logged in!`);
+        let redirectUrl = res.locals.redirectUrl || "/listings";
+        res.redirect(redirectUrl);
+}
+
+export const logout = (req,res) => {
+   req.logout((err) => {
+    if(err){
+        return next(err);
+    }
+    req.flash("success","you are logged out!");
+    res.redirect("/listings");
+   })
+}
